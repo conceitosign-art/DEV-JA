@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEV JÁ!</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0b0e12;
+  color:white;
+}
+header{
+  padding:30px;
+  text-align:center;
+  background:#0e1116;
+}
+h1{color:#00a6ff;font-size:32px;font-weight:bold;}
+.section{
+  max-width:1000px;
+  margin:25px auto;
+  padding:20px;
+}
+.card{
+  background:#11151d;
+  border:1px solid #0f1a2d;
+  border-radius:8px;
+  padding:20px;
+  margin-bottom:20px;
+}
+.price{
+  font-size:34px;
+  color:#00a6ff;
+  font-weight:bold;
+}
+button{
+  width:100%;
+  padding:18px;
+  background:#0078ff;
+  color:white;
+  border:none;
+  font-size:18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:15px;
+}
+button:hover{opacity:0.9;}
+.counter{
+  font-size:20px;
+  margin-top:10px;
+  font-weight:bold;
+  color:#00ff7f;
+}
+.salary-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+.salary-box{
+  background:#0e1116;
+  padding:15px;
+  border-radius:6px;
+  border:1px solid #172330;
+}
+.whats{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  width:60px;
+  height:60px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  font-size:32px;
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+}
+.popup{
+  position:fixed;
+  bottom:15px;
+  left:15px;
+  background:#11151d;
+  border:1px solid #1c2c43;
+  padding:15px 20px;
+  border-radius:6px;
+  display:none;
+  font-size:15px;
+}
+.sales-today{
+  font-size:26px;
+  color:#00ff7f;
+  font-weight:bold;
+  text-align:center;
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>DEV JÁ!</h1>
+<p>Do zero ao avançado — sem faculdade & sem enrolação</p>
+</header>
+
+<div class="section">
+
+<div class="card">
+<p style="font-size:22px;font-weight:bold;">O Mercado Nunca Pagou Tão Bem</p>
+<p>Enquanto milhões vivem de <b>R$ 1.412/mês</b> (salário mínimo), o setor de tecnologia paga múltiplos disso para quem sabe programar, mesmo começando do zero.</p>
+<div class="salary-grid">
+  <div class="salary-box"><b>Estagiário:</b><br>R$ 1.300 ~ 1.800</div>
+  <div class="salary-box"><b>Júnior:</b><br>R$ 3.000 ~ 5.500</div>
+  <div class="salary-box"><b>Pleno:</b><br>R$ 6.000 ~ 12.000</div>
+  <div class="salary-box"><b>Sênior:</b><br>R$ 12.000 ~ 22.000+</div>
+  <div class="salary-box"><b>Remoto exterior:</b><br>R$ 15.000 ~ 40.000</div>
+</div>
+</div>
+
+<div class="card">
+<p style="font-size:22px;font-weight:bold;">O Curso</p>
+<p>Treinamento direto ao ponto para quem quer entrar no mercado rápido e ganhar dinheiro com programação.</p>
+<p>Sem teoria sem fim, sem faculdade, sem enrolação: lógica, desenvolvimento, boas práticas e projetos.</p>
+</div>
+
+<div class="card">
+<p class="price">R$ 142,99</p>
+<div id="sales" class="sales-today"></div>
+<button onclick="whats()">QUERO ENTRAR AGORA</button>
+</div>
+
+</div>
+
+<a class="whats" href="https://wa.me/559884584543" target="_blank">✆</a>
+
+<div id="popup" class="popup"></div>
+
+<script>
+const names=["Carlos","Beatriz","Lucas","Fernanda","João","Gabriel","Marcela","Rafael","Larissa","Henrique","Camila","Pedro","Julia","Rodrigo","Ana","Thiago","Diego","Sofia","Igor","Eduardo","Letícia","Gustavo","Nathalia","Mateus","Vitória","Felipe","Isabela","Bruno","Aline","Marina","Caio","Tatiane","Ricardo","Paula","Samuel","Renata","Murilo","Carla","Saulo","Iago","Lorena","Heitor","Nicole","Yuri","Evelyn","Fábio","Mirela","Danilo","Diana","William","Alice"];
+let used=[];
+function popup(){
+  let available=names.filter(n=>!used.includes(n));
+  if(available.length===0){used=[];available=names.slice();}
+  let name=available[Math.floor(Math.random()*available.length)];
+  used.push(name);
+  document.getElementById("popup").innerHTML=name+" acabou de entrar no DEV JA!";
+  document.getElementById("popup").style.display="block";
+  const audio=new Audio("https://www.myinstants.com/media/sounds/notification.mp3");
+  audio.play();
+  setTimeout(()=>{document.getElementById("popup").style.display="none"},4500);
+}
+setInterval(popup,18000);
+
+let salesToday=0;
+function updateSales(){
+  salesToday+=Math.floor(Math.random()*3)+1;
+  document.getElementById("sales").innerHTML="🚀 "+salesToday+" alunos entraram hoje";
+}
+updateSales();
+setInterval(updateSales,60000);
+
+function whats(){window.open("https://wa.me/559884584543","_blank");}
+</script>
+
+</body>
+</html>
